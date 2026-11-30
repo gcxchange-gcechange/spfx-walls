@@ -40,15 +40,9 @@ export default class WallsApplicationCustomizer extends BaseApplicationCustomize
   @override
   public async onInit(): Promise<void> {
     await super.onInit();
-
-    const siteUrl = this.context.pageContext.web.absoluteUrl?.toLowerCase() ?? "";
-    const isCareerMarketplace = siteUrl.includes("careermarketplace");
-    const isTeamsSite = siteUrl.includes("/teams/");
-
-    if (!isCareerMarketplace && !isTeamsSite) {
-      this.context.application.navigatedEvent.add(this, this._removeSiteLogo);
-    }
-
+        
+    this.context.application.navigatedEvent.add(this, this._removeSiteLogo);
+    this.context.placeholderProvider.changedEvent.add(this, this._removeSiteLogo);
 
     this.context.application.navigatedEvent.add(this, this._initialize);
     this.context.application.navigatedEvent.add(this, this._removeAppbutton);
@@ -140,10 +134,22 @@ export default class WallsApplicationCustomizer extends BaseApplicationCustomize
 
   public _removeSiteLogo() {
 
-    const siteLogo = document.querySelector('div[class^="logoCell-"]');
-    if (siteLogo) {
-      siteLogo.remove();
+    const siteUrl = this.context.pageContext.web.absoluteUrl?.toLowerCase() ?? "";
+    console.log("Site URL:", siteUrl);
+
+    const isCareerMarketplace = siteUrl.includes("careermarketplace") || siteUrl.includes("cm-test");
+    const isTeamsSite = siteUrl.includes("/teams/");
+
+     if (!isCareerMarketplace && !isTeamsSite) {
+
+       const siteLogo = document.querySelector('div[class^="logoCell-"]');
+        if (siteLogo) {
+          siteLogo.remove();
+        }
     }
+
+
+   
   }
 
 
